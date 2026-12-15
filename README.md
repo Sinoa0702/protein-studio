@@ -1,2 +1,44 @@
-# protein-studio
-Windows desktop viewer for protein structures and batch comparison with V4 BinderBench.
+# Protein Studio
+
+**Load a reference and candidates → Inspect them in 3D → Compare candidates in a batch**
+
+Protein Studio is a Windows desktop app for viewing protein structures and comparing candidate interfaces against a reference with V4 BinderBench. Analysis runs locally on the structures you provide.
+
+## Quick start: Windows v0.2.12
+
+1. Get the Windows ZIP from [Releases](../../releases), then extract the whole archive to a new folder.
+2. Install Python 3.12 with Tk and the packages in `requirements-v4.txt`. The bundled Korean guide, `docs/Protein_Studio_Windows_Guide_KO.pdf`, has first-time setup steps.
+3. Open `Launch_Protein_Studio.cmd`. Load `examples/synthetic_demo/reference/reference.pdb` with **Open Reference…** and load the D1–D3 candidates with **Import Candidate Folder…**. Confirm the PDB, confidence JSON and ProteinMPNN matches before applying them.
+4. Inspect the structures in 3D, then select the binder and target chains. In the synthetic demo the reference is A/C and the candidates are A/B. Run **Compare batch**, then **Export CSV…**. To see all scores for this demo, enable the candidate B-factor/pLDDT option. For your own inputs, enable it only if those B-factors contain predicted pLDDT.
+
+The example coordinates, sequences and auxiliary scores are synthetic, not biological results. SoluProt requires a separate optional setup; the viewer and V4 do not require it. Models and external prediction binaries are not bundled.
+
+## How scoring works in v0.2.12
+
+The app evaluates existing complex PDBs. It reads prediction confidence and ProteinMPNN scores when supplied; it does not generate those predictions. For each candidate, ensure that the confidence JSON matches the PDB and that its PAE matrix follows the binder-then-target order. The ProteinMPNN input is the negative log-likelihood (NLL) for the designed positions, not global NLL.
+
+### Total (PS): the desktop weighted score
+
+| Component | Default weight | How it is scored |
+| --- | ---: | --- |
+| Contacts + salt bonus | 40% | 100 × candidate interface raw score / reference interface raw score |
+| Contact PAE | 25% | Lower predicted alignment error at interface contacts gives a higher V4 component score |
+| ipTM | 20% | Inter-chain placement confidence, scaled from 0–1 to 0–100 |
+| Interface pLDDT | 10% | Mean predicted confidence at the interface, on the 0–100 scale |
+| ProteinMPNN | 5% | Lower designed-position NLL gives a higher V4 component score |
+
+The interface raw score is the number of unique binder–target residue pairs with an accepted atom pair within **5 Å**, plus **0.5** per qualifying inter-chain salt-bridge residue pair. The salt-bridge rule uses selected Lys/Arg nitrogen and Asp/Glu oxygen atoms within **4 Å**. The contact ratio is uncapped: 120% at a 40% weight contributes 48 points, so the total can exceed 100.
+
+The weights are configurable and must sum to 100%. The total is the sum of the weighted component scores. Missing positive-weight inputs leave **Total (PS)** incomplete; a zero-weight component can be omitted.
+
+### Interface diagnostics and Legacy Full V4
+
+- **Reference interface retention** is the share of unique contacting target residues in the reference that still contact the candidate binder after target mapping. The percentage is withheld if the reference interface cannot be fully verified.
+- **Target buried SASA** is the difference between target-only SASA and target SASA with the binder present, calculated from the same coordinates. Retention and SASA are shown separately and do not add points in this build.
+- **Legacy Full V4** is a separate result from the bundled V4 engine. It requires all five components and valid contact normalization across multiple candidates. Compare that score within the same batch, since the normalization depends on the candidates in it.
+
+The CSV records raw metrics, weights, component contributions and missing inputs. These scores describe structural models; they do not establish experimental binding or affinity.
+
+## 日本語概要
+
+Protein Studioは、参照構造と候補構造を読み込み、3D表示とV4による一括比較を同じ画面で行えるWindows向けアプリです。独自の加重スコア（Total (PS)）と従来のLegacy Full V4は別々に表示されます。同梱の合成サンプルで操作を試し、比較結果をCSVに出力できます。
