@@ -4,6 +4,12 @@
 
 Protein Studio is a Windows desktop app for viewing protein structures and comparing candidate interfaces against a reference with V4 BinderBench. Analysis runs locally on the structures you provide.
 
+[Download Windows ZIP (v0.2.12)](https://github.com/Sinoa0702/protein-studio/releases/download/v0.2.12/Protein_Studio_v0.2.12_Windows.1.zip)
+
+![Protein Studio showing the 3D viewer, candidate comparison table, and V4 score details. Sequence text is obscured.](./protein-studio-demo.png)
+
+*Example of a computational structure comparison in Protein Studio. Sequence text is obscured; the scores do not demonstrate experimental binding.*
+
 ## Quick start: Windows v0.2.12
 
 1. Get the Windows ZIP from [Releases](../../releases), then extract the whole archive to a new folder.
