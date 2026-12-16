@@ -10,6 +10,8 @@ Protein Studio is a Windows desktop app for viewing protein structures and compa
 
 *Example of a computational structure comparison in Protein Studio. Sequence text is obscured; the scores do not demonstrate experimental binding.*
 
+インストール不要です。上の画面例を見て「候補を絞るのに、この項目も欲しい」と思ったら、[GitHub Issues](https://github.com/Sinoa0702/protein-studio/issues)で教えてください。
+
 ## Quick start: Windows v0.2.12
 
 1. Get the Windows ZIP from [Releases](../../releases), then extract the whole archive to a new folder.
