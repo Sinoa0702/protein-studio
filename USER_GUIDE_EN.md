@@ -58,7 +58,7 @@ The screenshots below show the released application running under Tk on Linux. W
 
 Click **Open Reference…** and open `examples/synthetic_demo/reference/reference.pdb`. The top bar should now read **Reference · reference.pdb**.
 
-![The reference filename and the buttons for adding, importing and clearing structures](guide-01-reference.png)
+![The reference filename and the buttons for adding, importing and clearing structures](docs/assets/guide-01-reference.png)
 
 ### Step 2. Import all three candidates with their inputs
 
@@ -70,7 +70,7 @@ Click **Import Candidate Folder…** and select **`examples/synthetic_demo/candi
 | D2 | `00_PDB/D2 sample.pdb` | `inputs/D2/complex_scores.json` | 1.17 | `inputs/D2/mpnn.json` |
 | D3 | `00_PDB/D3 sample.pdb` | `inputs/D3/complex_scores.json` | 0.92 | `inputs/D3/mpnn.json` |
 
-![Import preview with all three rows ready. The detail pane shows the JSON and MPNN source for D2](guide-02-matches.png)
+![Import preview with all three rows ready. The detail pane shows the JSON and MPNN source for D2](docs/assets/guide-02-matches.png)
 
 **Check** each row against the table. Click a row to read its paths below the list. IDs appear in lowercase, such as `d1`. Look for `[designed_positions_NLL]` in the source, **Ready** under **Link status**, and a checkmark in the **Apply** column for all three candidates. The blue highlight identifies the row you are inspecting. The checkmarks determine which rows **Apply selected** imports. Click it now. Comparison starts only when you request it.
 
@@ -78,7 +78,7 @@ Click **Import Candidate Folder…** and select **`examples/synthetic_demo/candi
 
 Click D1, D2 and D3 in turn in the **Candidate** list. In **Candidate** view, the structure and filename on the left follow the selected row. Choose **Reference** to see the reference or **Overlay** to superimpose the structures when the target correspondence can be verified.
 
-![D2 selected before comparison. The structure is on the left, with three candidate rows and the chain selectors on the right](guide-03-viewer.png)
+![D2 selected before comparison. The structure is on the left, with three candidate rows and the chain selectors on the right](docs/assets/guide-03-viewer.png)
 
 | Action | Result |
 | --- | --- |
@@ -103,13 +103,13 @@ In **V4 BinderBench**, choose the chain being compared as **binder** and the com
 2. For this demo, turn on **All candidate PDB B-factors represent predicted pLDDT**. The synthetic PDBs use this field to test the pLDDT input.
 3. Click **Restore default weights**. The entries should read 40, 25, 20, 10 and 5 from top to bottom. Confirm **Total: 100%** and click **Apply**.
 
-![Batch settings with no fixed residues, the pLDDT option selected and default weights totaling 100 percent](guide-04-settings.png)
+![Batch settings with no fixed residues, the pLDDT option selected and default weights totaling 100 percent](docs/assets/guide-04-settings.png)
 
 > **Recheck this option before loading experimental structures.** In an X-ray structure, the B-factor is a temperature factor that reflects atomic displacement and other effects. Interpreting it as a prediction confidence would give the score a false meaning. This option applies to every candidate. Enable it only when you know that every candidate stores predicted pLDDT (0–100) in this field. The numeric range alone cannot establish that.
 
 Click **Compare batch** and wait. Check for **3 complete · 0 error(s)** and separately confirm that all three rows show numbers in **Total (PS)**. Select D2 to see its five components below the controls.
 
-![Results for D1–D3 with the D2 breakdown. D2 has 87.72 points, 167 contacting residue pairs and 968.05 square angstroms of buried target surface](guide-05-results.png)
+![Results for D1–D3 with the D2 breakdown. D2 has 87.72 points, 167 contacting residue pairs and 968.05 square angstroms of buried target surface](docs/assets/guide-05-results.png)
 
 **If you only need interface contacts**, read `5 Å pairs · Target Å²`. The first number counts contacting residue pairs. The second gives the buried area on the target. In **Interface contacts**, choose **Residue pairs ≤5 Å** or **Salt bridges ≤4 Å** to inspect individual atoms and distances. You can use the available structural measurements even if the total is incomplete.
 
@@ -123,7 +123,7 @@ Return to **V4 BinderBench** and click **Export CSV…**. Choose a destination, 
 
 ## 3. Check five columns in the CSV
 
-[Download the five-column extract from the actual demo export](D1-D3_selected_columns.csv). The table below rounds areas to two decimal places and totals to three.
+[Download the five-column extract from the actual demo export](docs/assets/D1-D3_selected_columns.csv). The table below rounds areas to two decimal places and totals to three.
 
 | Candidate | Scored pairs ≤5 Å | Target buried (Å²) | Weighted total (uncapped) | Legacy Full V4 |
 | --- | ---: | ---: | ---: | ---: |
@@ -163,7 +163,7 @@ For example, a **120%** contact ratio at a **40%** weight contributes **120 × 0
 
 Open **Interface contacts → Target interface changes**. D2 keeps every contacting target residue from the reference while making fewer residue-pair contacts and burying less surface area.
 
-![The D2 target interface panel reports 100% retention of 49 target residues and a 95.58% buried area ratio](guide-06-interface.png)
+![The D2 target interface panel reports 100% retention of 49 target residues and a 95.58% buried area ratio](docs/assets/guide-06-interface.png)
 
 | Question | D2 result | Effect on Total (PS) |
 | --- | --- | --- |
@@ -177,7 +177,7 @@ Buried area is the target’s solvent-accessible surface area (SASA) alone minus
 
 Use **Batch settings…** or **Score weights (%)…** to set each weight between 0% and 100%. **Apply** becomes available when the sum is exactly 100%. A component at 0% may be omitted. A missing component with a positive weight makes the total **Incomplete**. The other components keep their weights.
 
-![D2 after running with the pLDDT option off. The total is incomplete and the Missing line identifies Interface pLDDT](guide-07-missing.png)
+![D2 after running with the pLDDT option off. The total is incomplete and the Missing line identifies Interface pLDDT](docs/assets/guide-07-missing.png)
 
 **A completed run can still have an incomplete score.** With the pLDDT option off in this example, all three candidates finish processing, but the details show `Missing: Interface pLDDT` and the CSV total is blank. Select each row to check for missing components.
 

@@ -58,7 +58,7 @@ py -3.12 -m venv .venv
 
 **Open Reference…** をクリックし、`examples/synthetic_demo/reference/reference.pdb` を開きます。上部の表示が **Reference · reference.pdb** に変わることを確認します。
 
-![参照構造を開いた後の上部バー。Reference の右に候補の追加・取り込み・消去ボタンが並ぶ](guide-01-reference.png)
+![参照構造を開いた後の上部バー。Reference の右に候補の追加・取り込み・消去ボタンが並ぶ](docs/assets/guide-01-reference.png)
 
 ### ② 候補 3 件と補助入力をまとめて取り込む
 
@@ -70,7 +70,7 @@ py -3.12 -m venv .venv
 | D2 | `00_PDB/D2 sample.pdb` | `inputs/D2/complex_scores.json` | 1.17 | `inputs/D2/mpnn.json` |
 | D3 | `00_PDB/D3 sample.pdb` | `inputs/D3/complex_scores.json` | 0.92 | `inputs/D3/mpnn.json` |
 
-![取り込み前のプレビュー。3 行とも Ready で、D2 の JSON と MPNN の出典が下段に表示されている](guide-02-matches.png)
+![取り込み前のプレビュー。3 行とも Ready で、D2 の JSON と MPNN の出典が下段に表示されている](docs/assets/guide-02-matches.png)
 
 **確認**　行をクリックすると下段で取り込みフォルダーからの相対パスを確認できます。各行の ID、ファイル、数値と `[designed_positions_NLL]` を照合します。ID 欄の `d1` などは小文字で表示されます。3 行とも **Link status** が **Ready** で **Apply** 列にチェックがあることを確認し、**Apply selected** を押します。青色は現在見ている行、チェックは取り込む行を示します。この時点ではまだ比較は始まりません。
 
@@ -78,7 +78,7 @@ py -3.12 -m venv .venv
 
 右の **Candidate** 一覧で D1、D2、D3 を順にクリックします。**Candidate** 表示では、行に合わせて左の構造とファイル名が切り替わります。**Reference** で参照構造、**Overlay** で対応を確認できた標的の重ね合わせを表示できます。
 
-![D2 を選択した比較前の画面。左に 3D 構造、右に候補 3 件と V4 BinderBench のチェーン選択欄がある](guide-03-viewer.png)
+![D2 を選択した比較前の画面。左に 3D 構造、右に候補 3 件と V4 BinderBench のチェーン選択欄がある](docs/assets/guide-03-viewer.png)
 
 | 操作 | 結果 |
 | --- | --- |
@@ -103,13 +103,13 @@ py -3.12 -m venv .venv
 2. この例では **All candidate PDB B-factors represent predicted pLDDT** をオンにします。合成 PDB の B-factor 欄を pLDDT として読み込むテストです。
 3. **Restore default weights** で上から 40、25、20、10、5 に戻します。**Total: 100%** を確認して **Apply** を押します。
 
-![Batch settings の固定残基は空欄。pLDDT のチェックが入り、既定の重みは合計 100%](guide-04-settings.png)
+![Batch settings の固定残基は空欄。pLDDT のチェックが入り、既定の重みは合計 100%](docs/assets/guide-04-settings.png)
 
 > **実験構造に切り替えるときは、このチェックを見直してください。** 例えば X 線結晶構造の B-factor は原子の変位などを反映する温度因子です。予測信頼度 pLDDT とは意味が異なります。この設定は候補全体に適用されます。すべての候補の B-factor 欄に予測 pLDDT（0〜100）が格納されたと確認できる場合に限りオンにします。値の範囲だけでは判別できません。
 
 **Compare batch** を押して完了を待ちます。**3 complete · 0 error(s)** と、3 行の **Total (PS)** に数値があることをそれぞれ確認します。D2 の行を選ぶと、下段に 5 項目の内訳が表示されます。
 
-![比較後の候補一覧と D2 の内訳。総合点は 87.72、接触は 167 ペア、標的の埋没面積は 968.05 Å²](guide-05-results.png)
+![比較後の候補一覧と D2 の内訳。総合点は 87.72、接触は 167 ペア、標的の埋没面積は 968.05 Å²](docs/assets/guide-05-results.png)
 
 **接触だけを確認したい場合**　`5 Å pairs · Target Å²` の左は接触残基ペア数、右は標的側の埋没表面積です。**Interface contacts** で **Residue pairs ≤5 Å** または **Salt bridges ≤4 Å** を選ぶと、原子名と距離を確認できます。この用途では画面の **Total (PS)** が **Incomplete** でも、計算できた構造指標を読めます。
 
@@ -123,7 +123,7 @@ py -3.12 -m venv .venv
 
 ## 3. CSV の 5 列を照合する
 
-[実際の出力から 5 列だけを抽出した CSV](D1-D3_selected_columns.csv) で照合できます。下表では面積を小数第 2 位、総合点を小数第 3 位まで表示しています。
+[実際の出力から 5 列だけを抽出した CSV](docs/assets/D1-D3_selected_columns.csv) で照合できます。下表では面積を小数第 2 位、総合点を小数第 3 位まで表示しています。
 
 | Candidate | Scored pairs ≤5 Å | Target buried (Å²) | Weighted total (uncapped) | Legacy Full V4 |
 | --- | ---: | ---: | ---: | ---: |
@@ -163,7 +163,7 @@ py -3.12 -m venv .venv
 
 **Interface contacts → Target interface changes** を開きます。D2 では、接触していた標的残基をすべて保持しながら、接触ペア数や埋没面積は参照より小さくなっています。
 
-![D2 の標的界面の変化。保持率 100%（49/49）、標的側の埋没面積比 95.58%](guide-06-interface.png)
+![D2 の標的界面の変化。保持率 100%（49/49）、標的側の埋没面積比 95.58%](docs/assets/guide-06-interface.png)
 
 | 見たいこと | D2 での値 | 総合点への反映 |
 | --- | --- | --- |
@@ -177,7 +177,7 @@ py -3.12 -m venv .venv
 
 **Batch settings…** または **Score weights (%)…** で各重みを 0〜100% に設定します。合計が 100% のときだけ **Apply** が有効になります。0% の項目は省略できます。正の重みを持つ項目が欠けると **Incomplete** になり、重みは再配分されません。
 
-![pLDDT のチェックを外して再計算した D2。Interface pLDDT が欠測となり、Missing 欄にも表示される](guide-07-missing.png)
+![pLDDT のチェックを外して再計算した D2。Interface pLDDT が欠測となり、Missing 欄にも表示される](docs/assets/guide-07-missing.png)
 
 **処理完了と採点完了は別です。** この例では 3 件とも処理が完了していても、pLDDT のチェックがオフなら詳細に `Missing: Interface pLDDT` と表示され、CSV の総合点は空欄になります。候補ごとに確認してください。
 
