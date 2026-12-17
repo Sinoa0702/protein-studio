@@ -12,6 +12,8 @@ Protein Studio is a Windows desktop app for viewing protein structures and compa
 
 インストール不要です。上の画面例を見て「候補を絞るのに、この項目も欲しい」と思ったら、[GitHub Issues](https://github.com/Sinoa0702/protein-studio/issues)で教えてください。
 
+**Windows v0.2.12 사용자 설명서 / User guides:** [한국어 (PDF)](./Protein_Studio_Windows_Guide_KO.pdf) · [日本語](./USER_GUIDE_JA.md) · [English](./USER_GUIDE_EN.md)
+
 ## Quick start: Windows v0.2.12
 
 1. Get the Windows ZIP from [Releases](../../releases), then extract the whole archive to a new folder.
