@@ -6,17 +6,27 @@ Protein Studio is a Windows desktop app for viewing protein structures and compa
 
 [Download Windows ZIP (v0.2.12)](https://github.com/Sinoa0702/protein-studio/releases/download/v0.2.12/Protein_Studio_v0.2.12_Windows.1.zip)
 
+**First-time setup / 初回セットアップ / 첫 실행 준비:** Python 3.12 (Tcl/Tk) + `requirements-v4.txt`.
+
+**Windows v0.2.12 사용자 설명서 / User guides:** [한국어 (PDF)](./Protein_Studio_Windows_Guide_KO.pdf) · [日本語](./USER_GUIDE_JA.md) · [English](./USER_GUIDE_EN.md)
+
+[View the D1–D3 synthetic example CSV (no installation needed)](./docs/assets/D1-D3_selected_columns.csv)
+
+**Reading the CSV:** Total (PS) is a comparison score, not a probability. It can exceed 100; if a required input is missing, the CSV leaves the total blank rather than writing zero.
+
 ![Protein Studio showing the 3D viewer, candidate comparison table, and V4 score details. Sequence text is obscured.](./protein-studio-demo.png)
 
 *Example of a computational structure comparison in Protein Studio. Sequence text is obscured; the scores do not demonstrate experimental binding.*
 
-インストール不要です。上の画面例を見て「候補を絞るのに、この項目も欲しい」と思ったら、[GitHub Issues](https://github.com/Sinoa0702/protein-studio/issues)で教えてください。
+上の画面例を見て「候補を絞るのに、この項目も欲しい」と思ったら、[GitHub Issues](https://github.com/Sinoa0702/protein-studio/issues)で教えてください。
 
 **English:** Have feedback, found a bug, or want to suggest a feature? Please let me know on [GitHub Issues](https://github.com/Sinoa0702/protein-studio/issues).
 
 **한국어:** 사용 후기, 오류 제보, 추가로 원하는 기능이 있다면 [GitHub Issues](https://github.com/Sinoa0702/protein-studio/issues)에 남겨주세요.
 
-**Windows v0.2.12 사용자 설명서 / User guides:** [한국어 (PDF)](./Protein_Studio_Windows_Guide_KO.pdf) · [日本語](./USER_GUIDE_JA.md) · [English](./USER_GUIDE_EN.md)
+- **日本語:** Issues は公開です。不具合の報告には、バージョン、最後に成功した操作、期待した結果と実際の結果をお書きください。付属の合成サンプルを使うか、文章だけでお知らせください。未公開の研究データ、配列、画面は添付しないでください。
+- **English:** Issues are public. For bug reports, include the version, the last step that worked, and what you expected versus what happened. Use the bundled synthetic demo or describe the issue in text. Do not attach unpublished research data, sequences, or screenshots.
+- **한국어:** Issues는 공개됩니다. 오류를 제보할 때는 버전, 마지막으로 성공한 단계, 기대한 결과와 실제 결과를 적어 주세요. 동봉된 합성 예제로 재현하거나 글로 설명하고, 미공개 연구 데이터·서열·화면은 첨부하지 말아 주세요.
 
 ## Quick start: Windows v0.2.12
 
