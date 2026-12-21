@@ -16,37 +16,64 @@
 
 1. [v0.2.12 のリリースページ](https://github.com/Sinoa0702/protein-studio/releases/tag/v0.2.12)の **Assets** から [Protein_Studio_v0.2.12_Windows.1.zip](https://github.com/Sinoa0702/protein-studio/releases/download/v0.2.12/Protein_Studio_v0.2.12_Windows.1.zip) をダウンロードします。GitHub の自動生成ファイル **Source code (zip)** とは別の配布物です。
 2. ZIP を右クリックし、**すべて展開** で新しいフォルダーに展開します。`Launch_Protein_Studio.cmd`、`app.py`、`requirements-v4.txt`、`examples`、`vendor` が並ぶ場所を開きます。以降のパスはここを起点とします。
-3. この配布版は Python スクリプトを起動する形式で、単体の EXE は付属しません。[Windows 用 Python](https://www.python.org/downloads/windows/) の **3.12 系** を用意し、Tcl/Tk と `py` ランチャーを使えるようにします。すでに入っている場合は次の確認に進みます。
+3. 単体の EXE は付属しません。Tcl/Tk を含む [Windows 用 Python](https://www.python.org/downloads/windows/) **3.12 系** を用意します。すでにインストール済みなら、次の手順で確認します。`py` ランチャーは任意です。
 
-### 初回のみ PowerShell で行うこと
+### 初回のみ PowerShell で行う設定
 
-展開先のフォルダーをエクスプローラーで開き、アドレスバーに `powershell` と入力して Enter を押します。次のコマンドは PowerShell で 1 行ずつ実行します。
+エクスプローラーで `requirements-v4.txt` がある展開先のフォルダーを開き、アドレスバーに `powershell` と入力して Enter を押します。**A または B のどちらか**を選び、同じウィンドウで 1 行ずつ実行します。`py` が見つからない場合は B に進みます。ほかのエラーが出たら、先に[トラブル対処](#help)を確認してください。
+
+<a name="setup-py"></a>
+
+#### A. `py -3.12` が使える場合
 
 ```powershell
 py -3.12 --version
 py -3.12 -m tkinter
 ```
 
-**確認**　バージョンが `Python 3.12.x` で、Tk のテストウィンドウが開けば、閉じて次に進みます。
+バージョンが `Python 3.12.x` であることを確認し、開いた Tk のテストウィンドウを閉じます。次のコマンドで仮想環境を作成したら、[パッケージのインストール](#setup-install)に進みます。
 
 ```powershell
 py -3.12 -m venv .venv
+```
+
+<a name="setup-path"></a>
+
+#### B. `py` が見つからない場合（Python 3.12 の実行ファイルが必要）
+
+`py` が見つからなくても、Python と Tk がインストールされている場合があります。引用符内の `C:\path\to\python.exe` を、**お使いの Python 3.12 の実行ファイルのフルパス**に置き換えます。パスに空白がある場合も引用符は残します。Python 3.12 の実行ファイル自体がなければ、この方法は使えません。先に Tcl/Tk を含む Python 3.12 をインストールしてください。
+
+```powershell
+$python312 = 'C:\path\to\python.exe'
+& $python312 --version
+& $python312 -m tkinter
+```
+
+バージョンが `Python 3.12.x` であることを確認し、開いた Tk のテストウィンドウを閉じてから仮想環境を作成します。
+
+```powershell
+& $python312 -m venv .venv
+```
+
+<a name="setup-install"></a>
+
+#### パッケージのインストールと初回起動（A・B 共通）
+
+```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-v4.txt
 ```
 
-アプリ専用の仮想環境に NumPy、pandas、openpyxl、Pillow が入ります。初回の取得には通常インターネット接続が必要です。エラーが出ずに入力待ちに戻ったことを確認します。仮想環境を手動で有効にする必要はありません。
-
-### 起動する
-
-エクスプローラーで **Launch_Protein_Studio.cmd** をダブルクリックします。拡張子が非表示のときは **Launch_Protein_Studio** と表示されます。ランチャーは展開先の `.venv` を優先します。次回からはこの操作だけで起動できます。
-
-同じ PowerShell から起動する場合は、ダブルクリックの代わりに次の 1 行を実行します。
+アプリ専用の `.venv` に NumPy、pandas、openpyxl、Pillow が入ります。初回の取得には通常インターネット接続が必要です。エラーが出ずに入力待ちに戻ったら、ランチャーを実行します。
 
 ```powershell
 .\Launch_Protein_Studio.cmd
 ```
 
 **確認**　左にビューア、右に候補一覧があり、**V4 BinderBench** のチェーン選択欄が見えます。初期状態の **No reference** は正常です。
+
+### 2 回目以降の起動
+
+同じ展開先で PowerShell を開き、`.\Launch_Protein_Studio.cmd` を実行します。ランチャーはフォルダー内の `.venv` を優先します。仮想環境の再作成や手動での有効化、パッケージの再インストールは不要です。エクスプローラーで拡張子が非表示のときは **Launch_Protein_Studio** と表示されます。[ダブルクリックでの起動は未検証です](#checks)。
 
 <a name="demo"></a>
 
@@ -228,7 +255,10 @@ py -3.12 -m venv .venv
 
 | 症状 | 確認すること |
 | --- | --- |
-| `py` が見つからない、Tk の画面が開かない | Python 3.12 とランチャー、Tcl/Tk の有無を確認し、PowerShell を開き直して手順 1 の 2 行を再実行します。 |
+| `py -3.12` が使える | [手順 A](#setup-py) でバージョンと Tk を確認し、仮想環境を作成します。 |
+| PowerShell で `py` が見つからない | Python 3.12 の `python.exe` があれば、[手順 B](#setup-path) で実際のパスを指定します。今回の Windows 検証でもこの方法を使いました。 |
+| Python 3.12 がない、または別のバージョンが表示される | 実行ファイルのパスを確認します。3.12 系がなければ、Tcl/Tk を含む Python 3.12 をインストールしてから再確認します。 |
+| Tk のテストウィンドウが開かない | 選んだ Python 3.12 に Tcl/Tk が含まれているか確認します。同じ方法で `-m tkinter` を再実行し、テストウィンドウが開いてから閉じます。 |
 | 起動時にウィンドウが閉じる、モジュールが見つからない | 展開先で PowerShell から起動し、エラーを読みます。`requirements-v4.txt` が見える場所で、同じ `.venv` の Python を指定してパッケージのインストールコマンドを再実行します。 |
 | PDB しか取り込めない、ID が重複する | PDB と補助入力の共通の親フォルダーを選びます。PDB の ID が重複していれば解消して再度取り込みます。PDB が一意で補助入力だけが不明な場合は、PDB を取り込んでから正しい入力を個別に指定します。 |
 | 鎖のエラー、Overlay や RMSD が表示されない | 鎖名と役割を確認します。標的配列の完全一致、または短い方が長い方に一意に連続一致し、対応する Cα が 8 組以上かつ長い方の 80% 以上必要です。対応が曖昧なら個別に表示します。 |
@@ -243,10 +273,11 @@ py -3.12 -m venv .venv
 
 | 環境 | 確認できた範囲 |
 | --- | --- |
-| 既存の Windows 環境 | 公開画面例で v0.2.12 の実行中の画面と 3 件の処理完了表示を確認しました。このガイド作成時の Windows 実機での D1〜D3 の再実行と CSV 保存は未検証です。 |
-| 新規の Windows 環境 | Python・Tk の初回導入からランチャーのダブルクリック、比較、CSV 保存までの一連の操作は未検証です。 |
+| 確認済み（既存の Windows 11 環境） | 公開 ZIP の SHA-256 がリリースの記載と一致しました。新しい `.venv` を作成し、PowerShell から `Launch_Protein_Studio.cmd` で起動できることを確認しました。 |
+| 確認済み（Windows 上の Tk 自動テスト） | ファイル選択時のパスをコードで指定し、合成データ D1〜D3 を比較しました。保存した CSV を開き直し、[公開サンプル CSV](./docs/assets/D1-D3_selected_columns.csv) と共通の数値 12 個がすべて一致しました。空白・日本語・韓国語を含むパスでも取り込みと CSV 保存に成功しました。 |
+| 未検証 | クリーンな Windows 環境での初回インストール、エクスプローラーでの CMD ファイルのダブルクリック起動、ファイル選択を含む全手順のマウス操作。 |
 | ガイド作成時の再現試験 | Linux x86-64 で配布 ZIP の Tk 画面と実際の V4 処理を使用。ファイル選択には自動でパスを渡し、取り込み、行の切り替え、回転、pLDDT のオン・オフ、CSV、消去後の再実行を確認しました。掲載画面は Tk 8.6 で撮影し、Python 3.12 でも結果を照合しました。 |
 
-[公開 README](https://github.com/Sinoa0702/protein-studio) と [v0.2.12 の配布 ZIP](https://github.com/Sinoa0702/protein-studio/releases/tag/v0.2.12) 内の `README_KO.md`、`docs/Protein_Studio_Windows_Guide_KO.pdf`、`V4_ADAPTER.md`、`VALIDATION_KO.md` を照合しました。
+[公開 README](https://github.com/Sinoa0702/protein-studio) と [v0.2.12 の配布 ZIP](https://github.com/Sinoa0702/protein-studio/releases/tag/v0.2.12) に同梱されたリリース時点の `README_KO.md`、`docs/Protein_Studio_Windows_Guide_KO.pdf`、`V4_ADAPTER.md`、`VALIDATION_KO.md` を照合しました。最新のインストール手順は[オンライン版の韓国語ガイド（PDF、4 ページ）](./Protein_Studio_Windows_Guide_KO.pdf)にも掲載しています。
 
 関連資料　[Python 3.12 と Windows](https://docs.python.org/3.12/using/windows.html) · [Tk の動作確認](https://docs.python.org/3.12/library/tkinter.html) · [PDB の原子レコード](https://www.wwpdb.org/documentation/file-format-content/format33/sect9.html) · [AlphaFold の出力](https://github.com/google-deepmind/alphafold#alphafold-output) · [ProteinMPNN](https://github.com/dauparas/ProteinMPNN)

@@ -16,37 +16,64 @@ Open one reference complex, inspect several candidates in 3D, then compare their
 
 1. Open the [v0.2.12 release](https://github.com/Sinoa0702/protein-studio/releases/tag/v0.2.12). Under **Assets**, download [Protein_Studio_v0.2.12_Windows.1.zip](https://github.com/Sinoa0702/protein-studio/releases/download/v0.2.12/Protein_Studio_v0.2.12_Windows.1.zip). Skip GitHub’s automatically generated **Source code (zip)**.
 2. Right-click the ZIP, choose **Extract All**, and extract the entire archive into a new folder. Find the folder containing `Launch_Protein_Studio.cmd`, `app.py`, `requirements-v4.txt`, `examples` and `vendor`. All paths below start there.
-3. The Windows package contains Python source and a launcher. It does not include a standalone EXE. Install [Python for Windows](https://www.python.org/downloads/windows/) **3.12** with Tcl/Tk and the `py` launcher. If you have Python 3.12 already, check it below.
+3. This package needs [Python for Windows](https://www.python.org/downloads/windows/) **3.12** with Tcl/Tk. It does not include a standalone EXE. If Python 3.12 is already installed, check it below. The `py` launcher is optional.
 
-### In PowerShell on first use
+### First-time setup in PowerShell
 
-In File Explorer, open the extracted app folder, type `powershell` in the address bar and press Enter. Run each command in PowerShell on its own line.
+Open the extracted folder containing `requirements-v4.txt` in File Explorer. Type `powershell` in the address bar and press Enter. Choose **A or B** and run one line at a time in the same window. If `py` is missing, switch to B. For other errors, see [Troubleshooting](#help) before continuing.
+
+<a name="setup-py"></a>
+
+#### A. If `py -3.12` works
 
 ```powershell
 py -3.12 --version
 py -3.12 -m tkinter
 ```
 
-**Check** that the first command reports `Python 3.12.x` and the second opens a Tk test window. Close the test window, then run the next two commands.
+Check that the version is `Python 3.12.x`. When the Tk test window opens, close it. Run the next command to create the virtual environment. Then skip to [Install packages](#setup-install).
 
 ```powershell
 py -3.12 -m venv .venv
+```
+
+<a name="setup-path"></a>
+
+#### B. If PowerShell cannot find `py` but you have Python 3.12
+
+PowerShell may be unable to find `py` even when Python and Tk are installed. Replace `C:\path\to\python.exe` inside the quotes with the full path to **your Python 3.12 executable**. Keep the quotes around the path. If you do not have a Python 3.12 executable, you cannot use this method. Install Python 3.12 with Tcl/Tk first.
+
+```powershell
+$python312 = 'C:\path\to\python.exe'
+& $python312 --version
+& $python312 -m tkinter
+```
+
+Check that the version is `Python 3.12.x`. Close the Tk test window before creating the virtual environment.
+
+```powershell
+& $python312 -m venv .venv
+```
+
+<a name="setup-install"></a>
+
+#### Install packages and start the app (both methods)
+
+```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-v4.txt
 ```
 
-This creates a local environment and installs NumPy, pandas, openpyxl and Pillow. Downloading the packages usually requires an internet connection. Wait for the prompt to return without an error. You can leave the environment inactive.
-
-### Start Protein Studio
-
-Double-click **Launch_Protein_Studio.cmd** in File Explorer. It may appear as **Launch_Protein_Studio** when Windows hides extensions. The launcher looks for the app folder’s `.venv` first. On subsequent launches, this double-click is enough.
-
-If you prefer to launch from the same PowerShell window, use the following command instead of double-clicking.
+This installs NumPy, pandas, openpyxl and Pillow in the app’s `.venv`. The first download usually needs an internet connection. Wait for the prompt to return without errors, then run the launcher.
 
 ```powershell
 .\Launch_Protein_Studio.cmd
 ```
 
 **Check** for the viewer on the left and the candidate list on the right. The **V4 BinderBench** chain selectors should be visible. **No reference** is expected at startup.
+
+### Subsequent launches
+
+In the same extracted folder, run `.\Launch_Protein_Studio.cmd` in PowerShell. The launcher looks for the local `.venv` first. You can skip environment creation, activation and package installation. File Explorer may show **Launch_Protein_Studio.cmd** as **Launch_Protein_Studio** if extensions are hidden. [Double-click launch has not been verified](#checks).
 
 <a name="demo"></a>
 
@@ -228,7 +255,10 @@ Recheck the chain assignments and settings, then click **Compare batch**.
 
 | Symptom | What to check |
 | --- | --- |
-| PowerShell cannot find `py`, or the Tk test window fails to open | Check the Python 3.12 installation, launcher and Tcl/Tk support. Reopen PowerShell and repeat the first two checks in section 1. |
+| `py -3.12` works | Follow [method A](#setup-py) to check the version and Tk, then create the virtual environment. |
+| PowerShell cannot find `py` | If Python 3.12 is installed, use the full path to its `python.exe` in [method B](#setup-path). This was the method used in the Windows verification. |
+| Python 3.12 is missing or a different version appears | Check the executable path. If Python 3.12 is absent, install it with Tcl/Tk before continuing. |
+| The Tk test window does not open | Check Tcl/Tk support in the selected Python 3.12 installation. Repeat the `-m tkinter` command for your method. Continue only after the window opens and you close it. |
 | The app closes immediately or reports a missing module | Start the launcher from PowerShell to read the error. In the folder containing `requirements-v4.txt`, repeat the install command with the same `.venv` Python executable. |
 | Only PDBs appear, or an ID is duplicated | Choose the common parent of the PDBs and supporting files. Resolve duplicate PDB IDs and import again. If the PDB is unique and only a supporting file is ambiguous, import the PDB and attach the verified input manually. |
 | A chain error appears or Overlay and RMSD are unavailable | Verify chain names and roles. Target sequences must match exactly or the shorter one must match a unique contiguous segment of the longer one. At least 8 matched Cα pairs covering at least 80% of the longer target are required. Use separate views if the match is ambiguous. |
@@ -243,10 +273,11 @@ Recheck the chain assignments and settings, then click **Compare batch**.
 
 | Environment | Evidence |
 | --- | --- |
-| Existing Windows setup | The public screenshot shows v0.2.12 running with three completed rows. An end-to-end D1–D3 run and CSV export on a Windows PC remain unverified for this guide. |
-| Clean Windows installation | First-time Python and Tk setup, double-click launch, comparison and export on a clean Windows PC remain unverified. |
+| Verified on an existing Windows 11 installation | The SHA-256 of the downloaded ZIP matched the published checksum. We created a new `.venv` and opened the app by running `Launch_Protein_Studio.cmd` in PowerShell. |
+| Verified by Windows Tk automation | The test passed paths to the file dialogs in code and compared the three synthetic candidates D1–D3. It then saved and reopened the CSV. All 12 numeric values shared with the [public sample CSV](./docs/assets/D1-D3_selected_columns.csv) matched. Import and CSV export also passed in a folder whose name contained spaces, Japanese and Korean characters. |
+| Unverified | First-time installation on a clean Windows system, double-clicking the CMD file in File Explorer and completing the entire workflow by mouse, including file selection. |
 | Reproduction for this guide | The released Tk application and V4 worker ran on Linux x86-64. An automated check supplied local paths to the file dialogs and exercised import, row switching, rotation, pLDDT off and on, CSV export, clearing and rerunning. Screenshots were captured with Tk 8.6. A second run with Python 3.12 reproduced the selected CSV values. |
 
-The [public README](https://github.com/Sinoa0702/protein-studio) was checked against the [v0.2.12 release](https://github.com/Sinoa0702/protein-studio/releases/tag/v0.2.12) and its `README_KO.md`, `docs/Protein_Studio_Windows_Guide_KO.pdf`, `V4_ADAPTER.md` and `VALIDATION_KO.md`.
+The [public README](https://github.com/Sinoa0702/protein-studio) was checked against the [v0.2.12 release](https://github.com/Sinoa0702/protein-studio/releases/tag/v0.2.12) and the documents bundled at release time, including `README_KO.md`, `docs/Protein_Studio_Windows_Guide_KO.pdf`, `V4_ADAPTER.md` and `VALIDATION_KO.md`. The [online Korean guide (PDF, page 4)](./Protein_Studio_Windows_Guide_KO.pdf) includes the updated setup steps.
 
 Further reading · [Python 3.12 on Windows](https://docs.python.org/3.12/using/windows.html) · [Tk test](https://docs.python.org/3.12/library/tkinter.html) · [PDB atom records](https://www.wwpdb.org/documentation/file-format-content/format33/sect9.html) · [AlphaFold output](https://github.com/google-deepmind/alphafold#alphafold-output) · [ProteinMPNN](https://github.com/dauparas/ProteinMPNN)

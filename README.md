@@ -31,7 +31,7 @@ Protein Studio is a Windows desktop app for viewing protein structures and compa
 ## Quick start: Windows v0.2.12
 
 1. Get the Windows ZIP from [Releases](../../releases), then extract the whole archive to a new folder.
-2. Install Python 3.12 with Tk and the packages in `requirements-v4.txt`. The bundled Korean guide, `docs/Protein_Studio_Windows_Guide_KO.pdf`, has first-time setup steps.
+2. Follow the online setup guide in [English](./USER_GUIDE_EN.md#setup), [日本語](./USER_GUIDE_JA.md#setup) or [한국어 (PDF, 4쪽)](./Protein_Studio_Windows_Guide_KO.pdf) to set up Python 3.12 with Tcl/Tk and install the packages in `requirements-v4.txt`. Each guide covers setup with or without the `py` command.
 3. Open `Launch_Protein_Studio.cmd`. Load `examples/synthetic_demo/reference/reference.pdb` with **Open Reference…** and load the D1–D3 candidates with **Import Candidate Folder…**. Confirm the PDB, confidence JSON and ProteinMPNN matches before applying them.
 4. Inspect the structures in 3D, then select the binder and target chains. In the synthetic demo the reference is A/C and the candidates are A/B. Run **Compare batch**, then **Export CSV…**. To see all scores for this demo, enable the candidate B-factor/pLDDT option. For your own inputs, enable it only if those B-factors contain predicted pLDDT.
 
